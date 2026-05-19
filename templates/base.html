@@ -1,0 +1,60 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Gestion Scolaire</title><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:"Segoe UI",Arial,sans-serif;background:#f0f2f5}.navbar{background:linear-gradient(135deg,#1a237e,#283593);color:#fff;padding:12px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center}.navbar a{color:#fff;text-decoration:none;margin:0 8px;font-size:14px;padding:6px 10px;border-radius:5px}.navbar a:hover{background:rgba(255,255,255,.2)}.container{max-width:1100px;margin:20px auto;padding:0 15px}.card{background:#fff;border-radius:12px;padding:25px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.08)}.btn{display:inline-block;padding:10px 20px;border:none;border-radius:6px;cursor:pointer;text-decoration:none;font-size:14px;margin:4px;color:#fff;transition:.2s}.btn:hover{transform:translateY(-1px);opacity:.9}.btn-blue{background:#1a73e8}.btn-green{background:#0d904f}.btn-red{background:#d93025}.btn-orange{background:#e37400}.btn-purple{background:#7b1fa2}.btn-teal{background:#00796b}input,select,textarea{width:100%;padding:10px;margin:6px 0;border:1px solid #dadce0;border-radius:6px;font-size:14px}table{width:100%;border-collapse:collapse;margin:10px 0}th,td{padding:10px 12px;border-bottom:1px solid #e0e0e0}th{background:#f5f5f5;font-weight:600}tr:hover{background:#fafafa}.alert{padding:14px;border-radius:8px;margin:10px 0}.alert-success{background:#e6f4ea;color:#137333;border-left:4px solid #0d904f}.alert-error{background:#fce8e6;color:#c5221f;border-left:4px solid #d93025}.stat-box{display:inline-block;padding:20px;margin:10px;background:#fff;border-radius:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.08);min-width:140px}.stat-box h3{font-size:32px}.badge{display:inline-block;padding:4px 12px;border-radius:12px;font-size:12px;font-weight:bold}.badge-blue{background:#e8f0fe;color:#1a73e8}.badge-green{background:#e6f4ea;color:#137333}.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.search-bar{display:flex;gap:10px;margin-bottom:20px}.search-bar input{flex:1}.search-bar button{width:auto}</style></head><body>
+<nav class="navbar"><div><strong>📚 Gestion Scolaire</strong> | {{ ecole }}</div><div>
+<a href="/dashboard">📊</a><a href="/classes">🏫 Classes</a>
+<a href="/saisir-notes">✏️ Notes</a><a href="/bulletins">📋 Bulletins</a>
+<a href="/frais-scolarite">💰 Frais</a><a href="/professeurs">👨‍🏫 Profs</a>
+<a href="/connexion-prof">🔐 Profs</a>
+<a href="/deconnexion">🚪</a></div></nav>
+<div class="container">
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for cat, msg in messages %}<div class="alert alert-{{ cat }}">{{ msg }}</div>{% endfor %}{% endif %}{% endwith %}
+
+{% if page == "dashboard" %}
+<h1>📊 Tableau de bord</h1><div style="text-align:center;margin:30px 0">
+<div class="stat-box"><h3>{{ nb_eleves }}</h3><p>👥 Élèves</p></div>
+<div class="stat-box"><h3>{{ nb_classes }}</h3><p>🏫 Classes</p></div></div>
+
+{% elif page == "classes" %}
+<h1>🏫 Classes</h1><div class="card"><h3>➕ Créer une classe</h3><form onsubmit="var n=document.getElementById('nc').value;if(n){this.action='/classe/'+encodeURIComponent(n);}else{alert('Entrez un nom');return false;}" method="GET"><input id="nc" placeholder="Nom (ex: 6ème A)"><button class="btn btn-green">Créer</button></form></div>
+<div class="card"><h3>📋 Liste des classes</h3>{% if classes %}<table><tr><th>Classe</th><th>Élèves</th><th>Matières</th><th>Actions</th></tr>{% for c in classes %}<tr><td><strong>{{ c.nom }}</strong></td><td>{{ c.nb }}</td><td><a href="/matieres-classe/{{ c.nom }}" class="btn btn-teal" style="padding:3px 8px">📚 Matières</a></td><td><a href="/classe/{{ c.nom }}" class="btn btn-blue">👁️ Gérer</a></td></tr>{% endfor %}</table>{% else %}<p>Aucune classe.</p>{% endif %}</div>
+
+{% elif page == "matieres_classe" %}
+<h1>📚 Matières de {{ classe }}</h1><div class="card"><h3>➕ Ajouter une matière</h3><form method="POST"><div class="grid-2"><input name="nom" placeholder="Nom" required><input name="coefficient" value="1" type="number" min="1"></div><button class="btn btn-green">Ajouter</button></form></div>
+<div class="card"><h3>📋 Liste (coefficients)</h3>{% if matieres %}<table><tr><th>ID</th><th>Matière</th><th>Coefficient</th></tr>{% for m in matieres %}<tr><td>{{ m.id }}</td><td>{{ m.nom }}</td><td>{{ m.coefficient }}</td></tr>{% endfor %}</table>{% else %}<p>Aucune matière.</p>{% endif %}</div>
+<a href="/classes" class="btn btn-blue">← Retour</a>
+
+{% elif page == "classe_detail" %}
+<h1>🏫 {{ nom_classe }}</h1><div class="card"><h3>➕ Ajouter un élève</h3><form method="POST"><input type="hidden" name="action" value="ajouter"><div class="grid-2"><input name="nom" placeholder="NOM" required><input name="prenom" placeholder="Prénom" required></div><div class="grid-2"><input name="date_naissance" type="date"><input name="lieu_naissance" placeholder="Lieu naissance"></div><div class="grid-2"><input name="tuteur" placeholder="Tuteur"><input name="contact_tuteur" placeholder="Contact"></div><button class="btn btn-green">Ajouter</button></form></div>
+<div class="card"><h3>👥 Élèves</h3>{% if eleves %}<table><tr><th>Matricule</th><th>Nom</th><th>Prénom</th><th>Actions</th></tr>{% for e in eleves %}<tr><td>{{ e.matricule }}</td><td>{{ e.nom }}</td><td>{{ e.prenom }}</td><td><a href="/bulletin/{{ e.matricule }}" class="btn btn-purple">📋 Bulletin</a><form method="POST" style="display:inline"><input type="hidden" name="action" value="supprimer"><input type="hidden"name="matricule"value="{{ e.matricule }}"><button class="btn btn-red" onclick="return confirm('Retirer ?')">🗑️</button></form></td></tr>{% endfor %}</table>{% else %}<p>Aucun élève.</p>{% endif %}</div>
+
+{% elif page == "saisir_notes" %}
+<h1>✏️ Saisir les notes</h1><div class="card"><form method="POST"><div class="grid-3"><select name="classe" required><option value="">Classe</option>{% for c in classes %}<option>{{ c }}</option>{% endfor %}</select><select name="matiere_id" required><option value="">Matière</option>{% for m in toutes_matieres %}<option value="{{ m.id }}">{{ m.nom }} ({{ m.classe }})</option>{% endfor %}</select><select name="semestre">{% for s in semestres %}<option>{{ s }}</option>{% endfor %}</select></div><button class="btn btn-orange">Saisir</button></form></div>
+
+{% elif page == "saisir_notes_classe" %}
+<h1>✏️ {{ nom_matiere }} - {{ classe }} - {{ semestre }}</h1><div class="card"><form method="POST"><table><tr><th>Élève</th><th>Note /20</th></tr>{% for e in eleves %}<tr><td>{{ e.prenom }} {{ e.nom }}</td><td><input name="note_{{ e.matricule }}" value="{{ notes_existantes.get(e.matricule, '') }}" style="width:80px" placeholder="note"></td></tr>{% endfor %}</table><button class="btn btn-green">Enregistrer</button></form></div>
+
+{% elif page == "bulletins" %}
+<h1>📋 Bulletins</h1>{% for classe, eleves in classes_eleves.items() %}<div class="card"><h3>🏫 {{ classe }}</h3><table><tr><th>Matricule</th><th>Nom</th><th>Prénom</th><th>Actions</th></tr>{% for e in eleves %}<tr><td>{{ e.matricule }}</td><td>{{ e.nom }}</td><td>{{ e.prenom }}</td><td><a href="/bulletin/{{ e.matricule }}" class="btn btn-purple">📋 Bulletin</a><a href="/export-bulletin-excel/{{ e.matricule }}" class="btn btn-green">📊 Excel</a></td></tr>{% endfor %}</table></div>{% endfor %}
+
+{% elif page == "bulletin" %}
+<h1>📋 Bulletin</h1><div class="card"><h3>{{ eleve.prenom }} {{ eleve.nom }}</h3><p>Matricule: {{ eleve.matricule }} | Classe: {{ classe_eleve }}</p></div>
+<div class="card"><table><tr><th>Matière</th><th>Coef</th>{% for s in semestres %}<th>{{ s }}</th>{% endfor %}</tr>{% for l in lignes %}<tr><td>{{ l.matiere }}</td><td>{{ l.coeff }}</td>{% for s in semestres %}<td>{% if l[s] %}{{ l[s] }}{% else %}-{% endif %}</td>{% endfor %}</tr>{% endfor %}<tr style="font-weight:bold"><td>MOYENNE</td><td></td>{% for m in moyennes %}<td>{{ m }}</td>{% endfor %}</tr></table></div>
+<div class="card"><h3>💰 Frais</h3><p>Total: {{ frais.montant_total }} FCFA | Payé: {{ frais.montant_paye }} FCFA | Reste: {{ frais.montant_total - frais.montant_paye }} FCFA</p></div>
+{% set moy_finale = (moyennes|sum)/(moyennes|length) if moyennes else 0 %}<div class="card"><h3>Décision: {{ get_decision(moy_finale) }}</h3><p>Mention: {{ get_mention(moy_finale) }}</p></div>
+
+{% elif page == "frais_scolarite" %}
+<h1>💰 Frais de scolarité</h1>
+<div class="card"><h3>🔍 Rechercher un élève</h3><form method="POST"><div class="search-bar"><input name="search_term" placeholder="Nom, prénom ou matricule..."><input type="hidden" name="action" value="rechercher"><button class="btn btn-blue">Rechercher</button></div></form></div>
+{% if classes_frais %}{% for classe, frais_list in classes_frais.items() %}<div class="card"><h3>🏫 {{ classe }}</h3><table><tr><th>Élève</th><th>Total</th><th>Payé</th><th>Reste</th><th>Actions</th></tr>{% for f in frais_list %}<tr><td>{{ f.eleve.prenom }} {{ f.eleve.nom }}<br><small>{{ f.eleve.matricule }}</small></td><td>{{ f.total }}</td><td>{{ f.paye }}</td><td style="color:{% if f.reste > 0 %}#d93025{% else %}#0d904f{% endif %}"><strong>{{ f.reste }}</strong></td><td><form method="POST" style="display:inline"><input type="hidden" name="matricule" value="{{ f.eleve.matricule }}"><input type="hidden" name="action" value="definir_total"><input name="montant" placeholder="Total" size="6"><button class="btn btn-blue">Définir</button></form><form method="POST" style="display:inline"><input type="hidden" name="matricule" value="{{ f.eleve.matricule }}"><input type="hidden" name="action" value="ajouter_versement"><input name="montant" placeholder="Versement" size="6"><button class="btn btn-green">Verser</button></form></td></tr>{% endfor %}</table></div>{% endfor %}{% endif %}
+
+{% elif page == "professeurs" %}
+<h1>👨‍🏫 Professeurs</h1><div class="card"><h3>➕ Ajouter</h3><form method="POST"><div class="grid-2"><input name="nom" placeholder="Nom" required><input name="prenom" placeholder="Prénom" required></div><div class="grid-2"><input name="login" placeholder="Login" required><input name="password" type="password" placeholder="Mot de passe" required></div><select name="classe"><option value="">Classe (optionnel)</option>{% for c in classes %}<option>{{ c }}</option>{% endfor %}</select><button class="btn btn-green">Ajouter</button></form></div>
+<div class="card"><h3>📋 Liste</h3>{% if professeurs %}<table><tr><th>ID</th><th>Login</th><th>Nom</th><th>Classe</th></tr>{% for p in professeurs %}<tr><td>{{ p.id }}</td><td>{% for login,infos in profs_authentifies.items() %}{% if infos.prof_id == p.id %}{{ login }}{% endif %}{% endfor %}</td><td>{{ p.prenom }} {{ p.nom }}</td><td>{{ p.classe or '-' }}</td></tr>{% endfor %}</table>{% else %}<p>Aucun professeur.</p>{% endif %}</div>
+
+{% elif page == "connexion_prof" %}
+<h1>🔐 Espace Professeur</h1><div class="card"><form method="POST"><input name="login" placeholder="Login" required><input name="password" type="password" placeholder="Mot de passe" required><button class="btn btn-blue">Se connecter</button></form></div>
+
+{% elif page == "espace_professeur" %}
+<h1>👨‍🏫 Bonjour {{ professeur.prenom }} {{ professeur.nom }}</h1><div class="card"><h3>👥 Mes élèves</h3>{% if eleves %}<table><tr><th>Matricule</th><th>Nom</th><th>Prénom</th><th>Actions</th></tr>{% for e in eleves %}<tr><td>{{ e.matricule }}</td><td>{{ e.nom }}</td><td>{{ e.prenom }}</td><td><a href="/bulletin/{{ e.matricule }}" class="btn btn-purple">📋 Bulletin</a></td></tr>{% endfor %}</table>{% else %}<p>Aucun élève dans votre classe.</p>{% endif %}</div>
+
+{% endif %}
+</div></body></html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Classes</title><style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial;background:#f0f2f5}
+.navbar{background:#1a237e;color:#fff;padding:15px 30px;display:flex;justify-content:space-between}
+.navbar a{color:#fff;text-decoration:none;margin:0 10px}
+.container{max-width:1200px;margin:20px auto;padding:20px}
+.card{background:#fff;border-radius:16px;padding:25px;margin-bottom:20px;box-shadow:0 4px 15px rgba(0,0,0,0.08)}
+.btn{display:inline-block;padding:10px 20px;border-radius:8px;text-decoration:none;color:#fff;background:#1a73e8;border:none;cursor:pointer}
+.btn-green{background:#0d904f}.btn-orange{background:#e37400}
+input{width:100%;padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:8px}
+table{width:100%;border-collapse:collapse}th,td{padding:12px;text-align:left;border-bottom:1px solid #eee}th{background:#f8f9fa}
+</style></head>
+<body><div class="navbar"><div><strong>📚 Scholaro V3.1</strong> | Admin</div>
+<div><a href="/dashboard">📊</a><a href="/classes">🏫 Classes</a><a href="/notes">✏️ Notes</a><a href="/bulletins">📋 Bulletins</a><a href="/frais">💰 Frais</a><a href="/professeurs">👨‍🏫 Profs</a><a href="/deconnexion">🚪</a></div></div>
+<div class="container"><div class="card"><h1>🏫 Classes</h1><form onsubmit="var n=document.getElementById('nc').value;if(n){this.action='/classe/'+encodeURIComponent(n);}else{alert('Entrez un nom');return false;}" method="GET"><input id="nc" placeholder="Nom de la classe (ex: 6ème A)"><button class="btn btn-green">Créer une classe</button></form></div>
+<div class="card"><h3>📋 Liste des classes</h3><table><thead><tr><th>Classe</th><th>Actions</th></tr></thead><tbody>{% for c in classes %}<tr><td><strong>{{ c }}</strong></td><td><a href="/matieres/{{ c }}" class="btn btn-orange">📚 Matières</a> <a href="/classe/{{ c }}" class="btn">👁️ Gérer</a></td></tr>{% endfor %}</tbody></table></div></div></body></html>

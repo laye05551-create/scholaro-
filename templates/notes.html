@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Notes</title><style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial;background:#f0f2f5}
+.navbar{background:#1a237e;color:#fff;padding:15px 30px;display:flex;justify-content:space-between}
+.navbar a{color:#fff;text-decoration:none;margin:0 10px}
+.container{max-width:1200px;margin:20px auto;padding:20px}
+.card{background:#fff;border-radius:16px;padding:25px;margin-bottom:20px;box-shadow:0 4px 15px rgba(0,0,0,0.08)}
+.btn{display:inline-block;padding:10px 20px;border-radius:8px;text-decoration:none;color:#fff;background:#1a73e8;border:none;cursor:pointer}
+.btn-orange{background:#e37400}select,input{width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.info{background:#e8eaf6;padding:10px;border-radius:8px;margin-bottom:15px}
+.alert-error{background:#f8d7da;color:#721c24;padding:10px;margin:10px 0;border-radius:8px}
+</style></head>
+<body><div class="navbar"><div><strong>📚 Scholaro V3.1</strong> | Admin</div>
+<div><a href="/dashboard">📊</a><a href="/classes">🏫 Classes</a><a href="/notes">✏️ Notes</a><a href="/bulletins">📋 Bulletins</a><a href="/frais">💰 Frais</a><a href="/professeurs">👨‍🏫 Profs</a><a href="/deconnexion">🚪</a></div></div>
+<div class="container">{% with messages = get_flashed_messages(with_categories=true) %}{% for cat,msg in messages %}<div class="alert-{{ cat }}">{{ msg|safe }}</div>{% endfor %}{% endwith %}
+<div class="card"><h1>✏️ Saisir les notes</h1>
+<div class="info">⚠️ <strong>Saisissez Devoir (DS) et Composition.</strong> Notes entre 0 et 20.</div>
+<form method="POST"><div class="grid-2"><select name="classe" required><option value="">Choisir classe</option>{% for c in classes %}<option>{{ c }}</option>{% endfor %}</select><select name="matiere_id" required><option value="">Choisir matière</option>{% for m in matieres %}<option value="{{ m.id }}">{{ m.nom }} ({{ m.classe }})</option>{% endfor %}</select></div><select name="semestre"><option>Semestre 1</option><option>Semestre 2</option></select><button class="btn btn-orange">Saisir les notes</button></form></div></div></body></html>

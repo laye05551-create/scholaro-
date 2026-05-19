@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Feedbacks</title><style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial;background:#f0f2f5}
+.navbar{background:#1a237e;color:#fff;padding:15px 30px;display:flex;justify-content:space-between}
+.navbar a{color:#fff;text-decoration:none;margin:0 10px}
+.container{max-width:1200px;margin:20px auto;padding:20px}
+.card{background:#fff;border-radius:16px;padding:25px;margin-bottom:20px;box-shadow:0 4px 15px rgba(0,0,0,0.08)}
+.feedback-satisfied{border-left:4px solid #0d904f;background:#e8f5e9;padding:15px;margin:10px 0;border-radius:8px}
+.feedback-unsatisfied{border-left:4px solid #d93025;background:#ffebee;padding:15px;margin:10px 0;border-radius:8px}
+.rating{font-size:24px}.message{color:#555;margin-top:5px}.meta{color:#999;font-size:12px}
+</style></head>
+<body><div class="navbar"><div><strong>📚 Scholaro</strong> | Admin</div>
+<div><a href="/dashboard">📊</a><a href="/classes">🏫 Classes</a><a href="/notes">✏️ Notes</a><a href="/notes-controle" style="background:#e37400;padding:5px 10px;border-radius:8px">🎯 + Contrôle</a><a href="/bulletins">📋 Bulletins</a><a href="/frais">💰 Frais</a><a href="/professeurs">👨‍🏫 Profs</a><a href="/feedbacks">💬 Feedbacks</a><a href="/deconnexion">🚪</a></div></div>
+<div class="container"><div class="card"><h1>💬 Retours utilisateurs</h1>
+{% for fb in feedbacks %}<div class="feedback-{% if fb.rating=='satisfied' %}satisfied{% else %}unsatisfied{% endif %}"><div class="rating">{% if fb.rating=='satisfied' %}😊 Satisfait{% else %}😞 Insatisfait{% endif %}</div><div class="message">{{ fb.message or "Aucun commentaire" }}</div><div class="meta">{{ fb.timestamp }} | Rôle: {{ fb.user_role }} | Page: {{ fb.page }}</div></div>{% else %}<p>Aucun feedback pour le moment.</p>{% endfor %}</div></div></body></html>

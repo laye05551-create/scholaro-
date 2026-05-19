@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Espace Parent</title><style>
+body{font-family:Arial;background:#f0f2f5;margin:0;padding:20px}.container{max-width:500px;margin:50px auto}
+.card{background:#fff;border-radius:16px;padding:30px;box-shadow:0 4px 15px rgba(0,0,0,0.1)}input{width:100%;padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:8px}
+.btn{display:block;width:100%;padding:12px;background:#e37400;color:#fff;border:none;border-radius:8px;cursor:pointer}
+.alert-error{background:#f8d7da;color:#721c24;padding:10px;margin:10px 0;border-radius:8px}
+.alert-success{background:#d4edda;color:#155724;padding:10px;margin:10px 0;border-radius:8px}
+</style></head>
+<body><div class="container"><div class="card"><h2>👪 Espace Parent</h2><p>Connectez-vous avec le code fourni par l'école</p>
+{% with messages = get_flashed_messages(with_categories=true) %}{% for cat,msg in messages %}<div class="alert-{{ cat }}">{{ msg|safe }}</div>{% endfor %}{% endwith %}
+<form method="POST"><input name="code" placeholder="Code parent (ex: PAR-ABCD1234)" required><input name="password" type="password" placeholder="Mot de passe" required><button type="submit" class="btn">Se connecter</button></form>
+<a href="/">← Retour</a></div></div></body></html>

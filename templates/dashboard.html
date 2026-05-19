@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Dashboard</title><style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial;background:#f0f2f5}
+.navbar{background:#1a237e;color:#fff;padding:15px 30px;display:flex;justify-content:space-between}
+.navbar a{color:#fff;text-decoration:none;margin:0 10px}
+.container{max-width:1200px;margin:20px auto;padding:20px}
+.card{background:#fff;border-radius:16px;padding:25px;margin-bottom:20px;box-shadow:0 4px 15px rgba(0,0,0,0.08)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-bottom:30px}
+.stat-card{background:linear-gradient(135deg,#1a73e8,#0d47a1);color:#fff;padding:20px;border-radius:16px;text-align:center}
+.stat-card h3{font-size:32px}
+.alert-success{background:#d4edda;color:#155724;padding:10px;margin:10px 0;border-radius:8px}
+.info-box{background:#e3f2fd;padding:15px;border-radius:8px;margin:15px 0}
+</style></head>
+<body><div class="navbar"><div><strong>📚 Scholaro V3.1</strong> | Admin</div>
+<div><a href="/dashboard">📊</a><a href="/classes">🏫 Classes</a><a href="/notes">✏️ Notes</a><a href="/bulletins">📋 Bulletins</a><a href="/frais">💰 Frais</a><a href="/professeurs">👨‍🏫 Profs</a><a href="/deconnexion">🚪</a></div></div>
+<div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}{% for cat,msg in messages %}<div class="alert-{{ cat }}">{{ msg|safe }}</div>{% endfor %}{% endwith %}
+    <div class="stats"><div class="stat-card"><h3>{{ nb_eleves }}</h3><p>👥 Élèves</p></div><div class="stat-card"><h3>{{ nb_classes }}</h3><p>🏫 Classes</p></div></div>
+    <div class="card">
+        <h3>📊 Tableau de bord</h3>
+        <div class="info-box">
+            <p>➡️ Pour générer un code parent : <strong>Classes</strong> → choisir une classe → <strong>"🔑 Parent"</strong></p>
+            <p>⚠️ <strong>Important :</strong> Notez le mot de passe généré, il ne sera plus affiché !</p>
+        </div>
+        <p>🔒 Session expire après 1h d'inactivité | Compte bloqué 5 min après 5 tentatives</p>
+    </div>
+</div></body></html>

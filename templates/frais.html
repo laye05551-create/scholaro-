@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Frais</title><style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial;background:#f0f2f5}
+.navbar{background:#1a237e;color:#fff;padding:15px 30px;display:flex;justify-content:space-between}
+.navbar a{color:#fff;text-decoration:none;margin:0 10px}
+.container{max-width:1200px;margin:20px auto;padding:20px}
+.card{background:#fff;border-radius:16px;padding:25px;margin-bottom:20px;box-shadow:0 4px 15px rgba(0,0,0,0.08)}
+.btn{display:inline-block;padding:10px 20px;border-radius:8px;text-decoration:none;color:#fff;background:#1a73e8;border:none;cursor:pointer}
+.btn-green{background:#0d904f}.search-bar{display:flex;gap:10px;margin-bottom:20px}.search-bar input{flex:1;padding:10px;border:1px solid #ddd;border-radius:8px}
+select,input{padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px}
+table{width:100%;border-collapse:collapse}th,td{padding:12px;text-align:left;border-bottom:1px solid #eee}th{background:#f8f9fa}
+.alert-error{background:#f8d7da;color:#721c24;padding:10px;margin:10px 0;border-radius:8px}
+.alert-success{background:#d4edda;color:#155724;padding:10px;margin:10px 0;border-radius:8px}
+.alert-info{background:#cce5ff;color:#004085;padding:10px;margin:10px 0;border-radius:8px}
+</style></head>
+<body><div class="navbar"><div><strong>📚 Scholaro V3.1</strong> | Admin</div><div><a href="/dashboard">📊</a><a href="/classes">🏫 Classes</a><a href="/notes">✏️ Notes</a><a href="/bulletins">📋 Bulletins</a><a href="/frais">💰 Frais</a><a href="/professeurs">👨‍🏫 Profs</a><a href="/deconnexion">🚪</a></div></div>
+<div class="container">{% with messages = get_flashed_messages(with_categories=true) %}{% for cat,msg in messages %}<div class="alert-{{ cat }}">{{ msg|safe }}</div>{% endfor %}{% endwith %}
+<div class="card"><h2>💰 Frais de scolarité</h2>
+<div class="search-bar"><form method="POST"><input name="search" placeholder="Rechercher par nom ou matricule..." value="{{ search or '' }}"><input type="hidden" name="action" value="rechercher"><button class="btn">🔍</button></form></div>
+<form method="GET"><select name="classe" onchange="this.form.submit()"><option value="">Choisir une classe</option>{% for c in classes %}<option value="{{ c }}" {% if c == classe_selectionnee %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></form>
+{% if resultats %}<h3>Résultats</h3><table><thead><tr><th>Élève</th><th>Classe</th><th>Total</th><th>Payé</th><th>Reste</th><th>Actions</th></tr></thead><tbody>{% for r in resultats %}<tr><td>{{ r.eleve.prenom }} {{ r.eleve.nom }}<br><small>{{ r.eleve.matricule }}</small></td><td>{{ r.classe }}</td><td>{{ r.total }}</td><td>{{ r.paye }}</td><td style="color:{% if r.reste > 0 %}red{% else %}green{% endif %}">{{ r.reste }}</td><td><form method="POST"><input type="hidden" name="action" value="definir_total"><input type="hidden" name="matricule" value="{{ r.eleve.matricule }}"><input name="total" placeholder="Total" size="6"><button class="btn">Définir</button></form><form method="POST"><input type="hidden" name="action" value="verser"><input type="hidden" name="matricule" value="{{ r.eleve.matricule }}"><input name="montant" placeholder="Montant" size="6"><button class="btn btn-green">Verser</button></form></td></tr>{% endfor %}</tbody></table>
+{% elif eleves_frais %}<h3>Liste des élèves de {{ classe_selectionnee }}</h3><table><thead><tr><th>Élève</th><th>Matricule</th><th>Total</th><th>Payé</th><th>Reste</th><th>Actions</th></tr></thead><tbody>{% for f in eleves_frais %}<tr><td>{{ f.eleve.prenom }} {{ f.eleve.nom }}</td><td>{{ f.eleve.matricule }}</td><td>{{ f.total }}</td><td>{{ f.paye }}</td><td style="color:{% if f.reste > 0 %}red{% else %}green{% endif %}">{{ f.reste }}</td><td><form method="POST"><input type="hidden" name="action" value="definir_total"><input type="hidden" name="matricule" value="{{ f.eleve.matricule }}"><input name="total" placeholder="Total" size="6"><button class="btn">Définir</button></form><form method="POST"><input type="hidden" name="action" value="verser"><input type="hidden" name="matricule" value="{{ f.eleve.matricule }}"><input name="montant" placeholder="Montant" size="6"><button class="btn btn-green">Verser</button></form></td></tr>{% endfor %}</tbody></table>{% endif %}</div></div></body></html>

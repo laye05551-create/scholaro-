@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Bulletins</title><style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial;background:#f0f2f5}
+.navbar{background:#1a237e;color:#fff;padding:15px 30px;display:flex;justify-content:space-between}
+.navbar a{color:#fff;text-decoration:none;margin:0 10px}
+.container{max-width:1200px;margin:20px auto;padding:20px}
+.card{background:#fff;border-radius:16px;padding:25px;margin-bottom:20px;box-shadow:0 4px 15px rgba(0,0,0,0.08)}
+.btn{display:inline-block;padding:10px 15px;border-radius:8px;text-decoration:none;color:#fff;background:#1a73e8;border:none;cursor:pointer;font-size:12px}
+.btn-green{background:#0d904f}
+table{width:100%;border-collapse:collapse}th,td{padding:12px;text-align:left;border-bottom:1px solid #eee}th{background:#f8f9fa}
+</style></head>
+<body><div class="navbar"><div><strong>📚 Scholaro V3.1</strong> | {{ role }}</div>
+<div>{% if role == "admin" %}<a href="/dashboard">📊</a><a href="/classes">🏫 Classes</a><a href="/notes">✏️ Notes</a>{% endif %}<a href="/bulletins">📋 Bulletins</a>{% if role == "admin" %}<a href="/frais">💰 Frais</a><a href="/professeurs">👨‍🏫 Profs</a>{% endif %}<a href="/deconnexion">🚪</a></div></div>
+<div class="container"><h1>📋 Bulletins</h1>{% for classe, eleves in classes_eleves.items() %}<div class="card"><h3>{{ classe }}</h3><table><thead><tr><th>Matricule</th><th>Nom</th><th>Prénom</th><th>Actions</th></tr></thead><tbody>{% for e in eleves %}<tr><td>{{ e.matricule }}</td><td>{{ e.nom }}</td><td>{{ e.prenom }}</td><td><a href="/bulletin/{{ e.matricule }}" class="btn">📋 Bulletin</a> <a href="/export/{{ e.matricule }}" class="btn btn-green">📊 Excel</a></td></tr>{% endfor %}</tbody></table></div>{% endfor %}</div></body></html>

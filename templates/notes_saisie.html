@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Saisie notes</title><style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial;background:#f0f2f5}
+.navbar{background:#1a237e;color:#fff;padding:15px 30px;display:flex;justify-content:space-between}
+.navbar a{color:#fff;text-decoration:none;margin:0 10px}
+.container{max-width:1200px;margin:20px auto;padding:20px}
+.card{background:#fff;border-radius:16px;padding:25px;margin-bottom:20px;box-shadow:0 4px 15px rgba(0,0,0,0.08)}
+.btn{display:inline-block;padding:10px 20px;border-radius:8px;text-decoration:none;color:#fff;background:#0d904f;border:none;cursor:pointer}
+input{width:80px;padding:8px;border:1px solid #ddd;border-radius:8px;text-align:center}
+table{width:100%;border-collapse:collapse}th,td{padding:12px;text-align:left;border-bottom:1px solid #eee}th{background:#f8f9fa}
+</style></head>
+<body><div class="navbar"><div><strong>📚 Scholaro</strong> | Admin</div>
+<div><a href="/dashboard">📊</a><a href="/classes">🏫 Classes</a><a href="/notes">✏️ Notes</a><a href="/bulletins">📋 Bulletins</a><a href="/frais">💰 Frais</a><a href="/professeurs">👨‍🏫 Profs</a><a href="/deconnexion">🚪</a></div></div>
+<div class="container"><div class="card"><h1>✏️ {{ matiere }}</h1><h3>{{ classe }} - {{ semestre }}</h3><form method="POST"><table><thead><tr><th>Élève</th><th>Note /20</th></tr></thead><tbody>{% for e in eleves %}<tr><td>{{ e.prenom }} {{ e.nom }}<br><small>{{ e.matricule }}</small></td><td><input name="note_{{ e.matricule }}" value="{{ notes.get(e.matricule, '') }}" style="width:80px" placeholder="note"></td></tr>{% endfor %}</tbody></table><button class="btn">Enregistrer</button></form><a href="/notes">← Retour</a></div></div></body></html>

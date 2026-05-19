@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Saisie contrôle</title><style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial;background:#f0f2f5}
+.navbar{background:#1a237e;color:#fff;padding:15px 30px;display:flex;justify-content:space-between}
+.navbar a{color:#fff;text-decoration:none;margin:0 10px}
+.container{max-width:1200px;margin:20px auto;padding:20px}
+.card{background:#fff;border-radius:16px;padding:25px;margin-bottom:20px;box-shadow:0 4px 15px rgba(0,0,0,0.08)}
+.btn{display:inline-block;padding:10px 20px;border-radius:8px;text-decoration:none;color:#fff;background:#1a73e8;border:none;cursor:pointer}
+.btn-green{background:#0d904f}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+select,input{width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px}
+.alert-success{background:#d4edda;color:#155724;padding:10px;margin:10px 0;border-radius:8px}
+.alert-error{background:#f8d7da;color:#721c24;padding:10px;margin:10px 0;border-radius:8px}
+.form-highlight{background:#e8eaf6;padding:20px;border-radius:12px}
+</style>
+<script>
+function chargerMatieres() {var classe=document.getElementById('classe').value;if(classe){fetch('/api/matieres-par-classe?classe='+encodeURIComponent(classe)).then(r=>r.json()).then(data=>{var select=document.getElementById('matiere_nom');select.innerHTML='<option value="">Choisir matière</option>';data.forEach(m=>{select.innerHTML+='<option value="'+m.nom+'">'+m.nom+' (coeff '+m.coeff+')</option>'})});fetch('/api/eleves-par-classe?classe='+encodeURIComponent(classe)).then(r=>r.json()).then(data=>{var select=document.getElementById('eleve_matricule');select.innerHTML='<option value="">Choisir élève</option>';data.forEach(e=>{select.innerHTML+='<option value="'+e.matricule+'">'+e.prenom+' '+e.nom+' ('+e.matricule+')</option>'})})}}
+</script>
+</head>
+<body><div class="navbar"><div><strong>📚 Scholaro</strong> | Admin</div>
+<div><a href="/dashboard">📊</a><a href="/classes">🏫 Classes</a><a href="/notes">✏️ Notes</a><a href="/notes-controle" style="background:#e37400;padding:5px 10px;border-radius:8px">🎯 + Contrôle</a><a href="/bulletins">📋 Bulletins</a><a href="/frais">💰 Frais</a><a href="/professeurs">👨‍🏫 Profs</a><a href="/deconnexion">🚪</a></div></div>
+<div class="container">{% with messages=get_flashed_messages(with_categories=true) %}{% for cat,msg in messages %}<div class="alert-{{ cat }}">{{ msg }}</div>{% endfor %}{% endwith %}
+<div class="card"><h1>✏️ Enregistrer un contrôle</h1><p style="color:#666">DS1, DS2, Composition, TP... chaque note est enregistrée séparément</p>
+<form method="POST" class="form-highlight"><div class="grid-2"><div><label>📚 Classe</label><select name="classe" id="classe" onchange="chargerMatieres()" required><option value="">Choisir classe</option>{% for c in classes %}<option value="{{ c }}" {% if selected_classe==c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></div>
+<div><label>👨‍🎓 Élève</label><select name="eleve_matricule" id="eleve_matricule" required><option value="">Sélectionnez d'abord une classe</option></select></div>
+<div><label>📖 Matière</label><select name="matiere_nom" id="matiere_nom" required><option value="">Sélectionnez d'abord une classe</option></select></div>
+<div><label>📅 Semestre</label><select name="semestre" required>{% for s in semestres %}<option value="{{ s }}" {% if selected_semestre==s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></div>
+<div><label>📝 Type de contrôle</label><select name="type_controle" required>{% for t in types_controle %}<option value="{{ t }}">{{ t }}</option>{% endfor %}</select></div>
+<div><label>🎯 Note /20</label><input type="number" step="0.5" name="note" min="0" max="20" required placeholder="Ex: 14.5"></div>
+<div><label>⚖️ Coefficient</label><input type="number" name="coeff" value="1" min="1" step="1"></div>
+<div><label>📆 Date (optionnel)</label><input type="date" name="date_controle"></div></div>
+<button type="submit" class="btn btn-green" style="width:100%;margin-top:15px">✅ Enregistrer le contrôle</button></form></div>
+<div class="card"><h2>📊 À savoir</h2><p>Chaque contrôle est stocké individuellement. La moyenne par matière est calculée automatiquement.<br>Pour voir tous les contrôles d'un élève : <strong>Bulletins</strong> → 📋 → détails des contrôles</p></div></div>
+<script>{% if selected_classe %}chargerMatieres();setTimeout(function(){document.getElementById('eleve_matricule').value="{{ selected_eleve|default('') }}";document.getElementById('matiere_nom').value="{{ selected_matiere|default('') }}";},500);{% endif %}</script>
+</body></html>

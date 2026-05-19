@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Saisie des notes</title><style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial;background:#f0f2f5}
+.navbar{background:#1a237e;color:#fff;padding:15px 30px;display:flex;justify-content:space-between}
+.navbar a{color:#fff;text-decoration:none;margin:0 10px}
+.container{max-width:1200px;margin:20px auto;padding:20px}
+.card{background:#fff;border-radius:16px;padding:25px;margin-bottom:20px;box-shadow:0 4px 15px rgba(0,0,0,0.08)}
+.btn{display:inline-block;padding:10px 20px;border-radius:8px;text-decoration:none;color:#fff;background:#0d904f;border:none;cursor:pointer}
+input{width:95px;padding:8px;border:1px solid #ddd;border-radius:8px;text-align:center}
+table{width:100%;border-collapse:collapse}th,td{padding:12px;text-align:left;border-bottom:1px solid #eee}th{background:#f8f9fa}
+.info-badge{background:#e3f2fd;padding:8px 15px;border-radius:20px;display:inline-block;margin:5px}
+.alert-success{background:#d4edda;color:#155724;padding:10px;border-radius:8px;margin:10px 0}
+.alert-error{background:#f8d7da;color:#721c24;padding:10px;border-radius:8px;margin:10px 0}
+</style></head>
+<body><div class="navbar"><div><strong>📚 Scholaro V3.1</strong> | Admin</div>
+<div><a href="/dashboard">📊</a><a href="/classes">🏫 Classes</a><a href="/notes">✏️ Notes</a><a href="/bulletins">📋 Bulletins</a><a href="/frais">💰 Frais</a><a href="/professeurs">👨‍🏫 Profs</a><a href="/deconnexion">🚪</a></div></div>
+<div class="container">{% with messages = get_flashed_messages(with_categories=true) %}{% for cat,msg in messages %}<div class="alert-{{ cat }}">{{ msg|safe }}</div>{% endfor %}{% endwith %}
+<div class="card"><h1>✏️ Saisie des notes</h1><div><span class="info-badge">📚 {{ classe }}</span><span class="info-badge">📖 {{ matiere }}</span><span class="info-badge">📅 {{ semestre }}</span></div>
+<p style="color:#666;margin-top:10px">⚠️ Notes entre 0 et 20. La moyenne = (Devoir + Composition) / 2</p>
+<form method="POST"><table><thead><tr><th>Élève</th><th>Matricule</th><th>Devoir (DS) /20</th><th>Composition /20</th><th>Moyenne</th></tr></thead><tbody>{% for e in eleves %}<tr><td>{{ e.prenom }} {{ e.nom }}</td><td><small>{{ e.matricule }}</small></td><td><input type="number" step="0.5" name="note1_{{ e.matricule }}" value="{{ notes.get(e.matricule, {}).get('note1', '') }}" min="0" max="20" placeholder="DS"></td><td><input type="number" step="0.5" name="note2_{{ e.matricule }}" value="{{ notes.get(e.matricule, {}).get('note2', '') }}" min="0" max="20" placeholder="Compo"></td><td>{% set moyenne = notes.get(e.matricule, {}).get('moyenne', 0) %}{% if moyenne > 0 %}<strong style="color:#0d904f">{{ moyenne }}/20</strong>{% else %}-{% endif %}</td></tr>{% endfor %}</tbody></table><button type="submit" class="btn" style="margin-top:20px">💾 Enregistrer</button></form><a href="/notes">← Retour</a></div></div></body></html>
